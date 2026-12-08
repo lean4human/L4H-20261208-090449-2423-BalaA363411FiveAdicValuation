@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-090449-2423-BalaA363411FiveAdicValuation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each \\(m\\ge 0\\), define the integer coordinates \\(a(m)\\) and \\(b(m)\\) by\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}.\n$$\n\nThe real coordinate \\(a(m)\\) is OEIS A363411. Bala conjectured that for every integer \\(n\\ge 0\\), the 5-adic valuation \\(v_5(a(n+2))\\) equals \\(\\mathrm{A079998}(n)\\), the characteristic function of the multiples of five. In other words, prove that\n\n$$\nv_5(a(n+2))=\\begin{cases}1,& 5\\mid n,\\\\0,& 5\\nmid n.\\end{cases}\n$$",
+          "title": "Peter Bala’s 5-adic valuation conjecture for OEIS A363411",
+          "value": "The formula determines the exact power of five dividing each real coordinate from \\(a(2)\\) onward. It singles out a residue class of indices for divisibility by five and gives the precise exponent in that class."
+        },
+        "zh": {
+          "statement": "对每个 \\(m\\ge 0\\)，由下式定义整数坐标 \\(a(m)\\) 和 \\(b(m)\\)。\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}.\n$$\n\n实坐标 \\(a(m)\\) 给出 OEIS A363411。Bala 猜想，对每个整数 \\(n\\ge 0\\)，五进赋值 \\(v_5(a(n+2))\\) 等于 \\(\\mathrm{A079998}(n)\\)，即 \\(n\\) 是否为五的倍数的示性函数。证明对每个 \\(n\\ge 0\\)，都有\n\n$$\nv_5(a(n+2))=\\begin{cases}1,& 5\\mid n,\\\\0,& 5\\nmid n.\\end{cases}\n$$",
+          "title": "Peter Bala 关于 OEIS A363411 的五进赋值猜想",
+          "value": "该公式确定从 \\(a(2)\\) 起每项实坐标所含因子五的准确幂次，并给出被五整除的下标所属的同余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A363411, revision 18, %F (FORMULA), the conjecture beginning “Conjecture: the 5-adic valuation v_5(a(n+2)) = A079998(n)”, with %N for the product and %O for the offset. The revision 2 diff credits Peter Bala on June 1, 2023.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in OEIS A363411 on June 1, 2023. TrureTuring proves the all-index equality as D5.S3.Arith.Congruence.BalaA363411.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. The same module’s real_one gives the nonvanishing of the valuation arguments.",
+        "revision": "fa2bc66fba59fe305602741ede6c0f3f4194bdcc",
+        "sha256": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a"
+      },
+      "state": "preparing",
+      "target_digest": "c3a608dc6a0bc49267b957761922d08a07eb29abb6a01136c7837087bf69c635"
+    }
+  }
 }
