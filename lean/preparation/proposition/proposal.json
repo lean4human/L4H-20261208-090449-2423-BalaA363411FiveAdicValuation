@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each \\(m\\ge 0\\), define the integer coordinates \\(a(m)\\) and \\(b(m)\\) by\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}.\n$$",
+      "id": "quadratic_product",
+      "lean_fragment": "∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since \\((\\sqrt{-3})^2=-3\\), each multiplication preserves the real coordinate modulo \\(3\\), so \\(a(m)\\equiv 1\\pmod{3}\\) and \\(a(m)\\ne 0\\).",
+      "id": "nonzero_real_coordinate",
+      "lean_fragment": "A363411Valuation.a (n + 2) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that for every integer \\(n\\ge 0\\), the 5-adic valuation \\(v_5(a(n+2))\\) equals \\(\\mathrm{A079998}(n)\\), the characteristic function of the multiples of five.",
+      "id": "all_index_valuation",
+      "lean_fragment": "∀ n : ℕ,\n    A363411Valuation.a (n + 2) ≠ 0 ∧\n      padicValInt 5 (A363411Valuation.a (n + 2)) = (if 5 ∣ n then 1 else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa2bc66fba59fe305602741ede6c0f3f4194bdcc",
+  "reading": {
+    "en": {
+      "contribution": "The natural-indexed quadratic integer product gives the OEIS coordinates. Lean states the equality with the indicator of multiples of five and includes nonvanishing at every requested index.",
+      "credit": "Peter Bala added the conjecture in OEIS A363411 revision 2 on June 1, 2023 at 09:06:10 EDT. Revision 18 retains the formula. Vladimir Baltic’s A079998 defines the indicator. TrureTuring later proved the all-index equation in BalaA363411.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "The conjecture asks for the exact exponent of five in every real coordinate from the second index onward.",
+      "statement": "For each \\(m\\ge 0\\), define the integer coordinates \\(a(m)\\) and \\(b(m)\\) by\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}.\n$$\n\nThe real coordinate \\(a(m)\\) is OEIS A363411. Bala conjectured that for every integer \\(n\\ge 0\\), the 5-adic valuation \\(v_5(a(n+2))\\) equals \\(\\mathrm{A079998}(n)\\), the characteristic function of the multiples of five. In other words, prove that\n\n$$\nv_5(a(n+2))=\\begin{cases}1,& 5\\mid n,\\\\0,& 5\\nmid n.\\end{cases}\n$$",
+      "title": "Peter Bala’s 5-adic valuation conjecture for OEIS A363411"
+    },
+    "zh": {
+      "contribution": "Lean 用二次整数环中的有限乘积表示原数列，量化所有自然数下标，并给出赋值参数的非零性及确切赋值。",
+      "credit": "Peter Bala 于 2023 年 6 月 1 日 09:06:10 美东夏令时间将这条猜想加入 OEIS A363411 第 2 版，第 18 版的 %F 保留该公式。Vladimir Baltic 的 A079998 给出右侧示性函数。后续的全域证明见 TrureTuring 固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 BalaA363411.result。",
+      "motivation": "猜想要求确定从下标二开始每项实坐标的五进赋值。",
+      "statement": "对每个 \\(m\\ge 0\\)，由下式定义整数坐标 \\(a(m)\\) 和 \\(b(m)\\)。\n\n$$\n\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3}.\n$$\n\n实坐标 \\(a(m)\\) 给出 OEIS A363411。Bala 猜想，对每个整数 \\(n\\ge 0\\)，五进赋值 \\(v_5(a(n+2))\\) 等于 \\(\\mathrm{A079998}(n)\\)，即 \\(n\\) 是否为五的倍数的示性函数。证明对每个 \\(n\\ge 0\\)，都有\n\n$$\nv_5(a(n+2))=\\begin{cases}1,& 5\\mid n,\\\\0,& 5\\nmid n.\\end{cases}\n$$",
+      "title": "Peter Bala 关于 OEIS A363411 的五进赋值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090449-2423-BalaA363411FiveAdicValuation",
+  "review_scope": {
+    "boundary_cases": "At n=0, a(2)=−5 and A079998(0)=1. At n=1, a(3)=−32 and the valuation is zero.",
+    "correspondence": {
+      "conclusion": "For all n, a(n+2) is nonzero and v₅(a(n+2)) is exactly the indicator of divisibility of n by five.",
+      "correspondence": "Finset.range (m+1) includes both endpoints, and .re extracts the coefficient of 1 in ℤ√(-3). The nonzero conjunct makes padicValInt agree with ordinary prime-power divisibility. The condition 5 ∣ n is the defining test for A079998.",
+      "definitions": "The real coordinate of ∏ from k=0 to m of (1+k√−3) is A363411(m). A079998(n) is 1 at multiples of five and 0 elsewhere.",
+      "hypotheses": "Both sequences have offset zero. The formula quantifies over all natural n, and the product congruence ensures the valuation is always defined.",
+      "reviewer": "site-review-4R6ftBBLXWOIOXnpXd_CvinPq9vKXb75rpOW720wJ8Y",
+      "scope": "The full A363411 valuation formula. Its Type 1 prefix and Type 2 and Type 3 questions have different conclusions. The A363412 formulas concern the imaginary coordinate and the prime three.",
+      "source_statement": "OEIS A363411 revision 18, %F: “Conjecture: the 5-adic valuation v_5(a(n+2)) = A079998(n) (checked up to n = 5000).”"
+    },
+    "dependencies": "A363411 %N, %F and %O and A079998 %N and %O give the full statement. The fixed formal proof uses BalaA363411.real_one and BalaA363411.result.",
+    "domains": "Natural product and formula indices, integer coordinates, natural-valued valuation and indicator.",
+    "nonvacuity": "The real coordinate stays congruent to 1 modulo 3, and both valuation branches occur.",
+    "preparer": "site-publication-fa2bc66fba59fe305602741ede6c0f3f4194bdcc",
+    "reviewer": "site-review-4R6ftBBLXWOIOXnpXd_CvinPq9vKXb75rpOW720wJ8Y",
+    "source_sha256": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a",
+    "target_digest": "c3a608dc6a0bc49267b957761922d08a07eb29abb6a01136c7837087bf69c635"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363411, revision 18, %F (FORMULA), the conjecture beginning “Conjecture: the 5-adic valuation v_5(a(n+2)) = A079998(n)”, with %N for the product and %O for the offset. The revision 2 diff credits Peter Bala on June 1, 2023.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in OEIS A363411 on June 1, 2023. TrureTuring proves the all-index equality as D5.S3.Arith.Congruence.BalaA363411.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. The same module’s real_one gives the nonvanishing of the valuation arguments.",
+    "revision": "fa2bc66fba59fe305602741ede6c0f3f4194bdcc",
+    "sha256": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a"
+  },
+  "source_digest": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a",
+  "sources": {
+    "README.md": {
+      "sha256": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\nimport Mathlib.NumberTheory.Padics.PadicVal.Basic\n\n/-- The quadratic integer product with both endpoints included. -/\ndef A363411Valuation.product (n : ℕ) : ℤ√(-3) :=\n  ∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))\n\n/-- OEIS A363411, the real integer coordinate of the product. -/\ndef A363411Valuation.a (n : ℕ) : ℤ :=\n  (A363411Valuation.product n).re\n\n/-- Bala's formula with its nonzero valuation arguments made explicit. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    A363411Valuation.a (n + 2) ≠ 0 ∧\n      padicValInt 5 (A363411Valuation.a (n + 2)) = (if 5 ∣ n then 1 else 0)\n",
+    "state": "preparing",
+    "target_digest": "c3a608dc6a0bc49267b957761922d08a07eb29abb6a01136c7837087bf69c635"
+  },
+  "target_id": "proposition"
+}
