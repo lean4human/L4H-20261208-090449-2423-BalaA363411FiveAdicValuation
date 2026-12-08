@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the only factor is 1. The first three real coordinates are 1, 1, and −5.",
+      "clause": "quadratic_product",
+      "conclusion": "The .re projection of the product is exactly A363411(m), because the other coordinate multiplies the purely imaginary basis element √−3.",
+      "definitions": "In ℤ[√−3], the factor 1+k√−3 has coordinates (1,k). The .re projection agrees with the complex real part.",
+      "dependencies": "The OEIS name and offset determine the product and domain. The frozen Lean definitions use Finset.range and the .re projection in Mathlib’s quadratic integer ring.",
+      "hypotheses": "The factor coordinates are integers and the basis relation is (√−3)^2=−3, so multiplication stays in the rank-two integer ring.",
+      "nonvacuity": "There is a finite product at every natural m. In particular, the zero index includes the unit factor and gives a(0)=1.",
+      "quantifiers": "The product is defined for every natural index m, with the natural factor index k running through every value from zero to m inclusive.",
+      "scope_and_credit": "Peter Bala defined the sequence in A363411 %N and is credited in %A. The related A363412 sequence uses the other coordinate of the same product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The congruence holds even at m=0 where the product is one, and for negative values such as a(2)=−5.",
+      "clause": "nonzero_real_coordinate",
+      "conclusion": "The product preserves the initial residue one modulo three. Zero has residue zero, so the targeted integer valuation argument can never vanish.",
+      "definitions": "Multiplying a+b√−3 by 1+k√−3 changes the real coordinate from a to a−3kb, an integer congruent to a modulo three.",
+      "dependencies": "The frozen product and nonzero conjunct. The pinned real_one gives a(m)=1+3u for an integer u.",
+      "hypotheses": "The initial real coordinate is one. The integer coefficients imply that 3kb is a multiple of three at every multiplication step.",
+      "nonvacuity": "The congruence ensures an ordinary valuation for every index in the source.",
+      "quantifiers": "Every natural product index m has nonzero real coordinate, so the derived property applies to m=n+2 at every natural n.",
+      "scope_and_credit": "The nonvanishing conjunct follows from Bala’s product definition. The fixed TrureTuring declaration real_one supplies that consequence for arbitrary finite products of these factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the coordinate a(2) is −5 and A079998(0) is one since five divides zero. At n=1 the coordinate a(3) is −32 and the indicator and valuation both vanish.",
+      "clause": "all_index_valuation",
+      "conclusion": "For each n divisible by five the coordinate has valuation exactly one. For the remaining n it has valuation zero.",
+      "definitions": "A079998 indicates divisibility by five. For nonzero z, padicValInt 5 z is the greatest e with 5^e dividing z.",
+      "dependencies": "A363411 %F and %O, A079998 %N and %O, and Mathlib’s prime-power divisibility characterization. The pinned result has definitionally the same real coordinate.",
+      "hypotheses": "Use the real coordinate at n+2. Its nonvanishing follows from the preceding clause.",
+      "nonvacuity": "Both conditional branches occur at admissible indices, starting with n=0 and n=1. The nonzero conjunct ensures the valuation is defined at every input.",
+      "quantifiers": "The quantifier ranges over every natural n, including zero from the common offset. The numerical check through 5000 leaves the mathematical quantifier unbounded.",
+      "scope_and_credit": "Peter Bala added the conjecture in OEIS A363411 revision 2 on June 1, 2023 at 09:06:10 EDT. Revision 18 retains the formula. Vladimir Baltic’s A079998 defines the indicator. TrureTuring later proved the all-index equation in BalaA363411.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1a4ca6736f233fe1bafa3f8288f00f6dd277efea89a11600abdba13bcdf3af7",
+  "repository": "lean4human/L4H-20261208-090449-2423-BalaA363411FiveAdicValuation",
+  "reviewer_operation": "site-review-4R6ftBBLXWOIOXnpXd_CvinPq9vKXb75rpOW720wJ8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A363411 revision 18, %F: “Conjecture: the 5-adic valuation v_5(a(n+2)) = A079998(n) (checked up to n = 5000).” The %N and %O fields identify the finite product and starting index, and A079998 %N and %O give the right side at every natural index. The bound 5000 records the extent of the original computation. The product recurrence ensures a(m)≡1 modulo 3 and hence the ordinary valuation is defined throughout. The two language versions and the frozen Lean target cover this entire domain. The revision 2 Formula diff and A363411 %A support Bala’s attribution.",
+  "source_digest": "12a553229310a9a5fcdfb956daaf8607a8a385d0a50ad26b04aa9e8fc95e412a",
+  "target_id": "proposition"
+}
